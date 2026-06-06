@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <option name="testRunner" value="CHOOSE_PER_TEST" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="gradleJvm" value="#GRADLE_LOCAL_JAVA_HOME" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/benchmark" />
+            <option value="$PROJECT_DIR$/materialize" />
+            <option value="$PROJECT_DIR$/materialize-android" />
+            <option value="$PROJECT_DIR$/materialize-compose" />
+            <option value="$PROJECT_DIR$/materialize-core" />
+            <option value="$PROJECT_DIR$/materialize-filekit" />
+            <option value="$PROJECT_DIR$/sample-kmp" />
+            <option value="$PROJECT_DIR$/sample-kmp-android" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>

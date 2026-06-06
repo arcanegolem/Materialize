@@ -1,0 +1,38 @@
+site_name: Materialize
+site_description: PDF rendering, caching, and Compose Multiplatform viewer primitives for Android and KMP mobile apps.
+site_url: https://arcanegolem.github.io/Materialize/
+repo_name: arcanegolem/Materialize
+repo_url: https://github.com/arcanegolem/Materialize
+edit_uri: edit/master/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Compose Viewers: compose-viewers.md
+  - Android Headless API: android-headless.md
+  - Custom UI Primitives: custom-ui.md
+  - Caching: caching.md
+  - FileKit: filekit.md
+  - iOS: ios.md
+  - Quality:
+      - Performance Tuning: performance-tuning.md
+      - Testing: testing.md

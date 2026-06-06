@@ -2,15 +2,14 @@ import org.jreleaser.model.Active
 
 plugins {
   alias(libs.plugins.android.library)
-  alias(libs.plugins.kotlin.android)
   alias(libs.plugins.kotlin.compose)
   alias(libs.plugins.jreleaser)
   alias(libs.plugins.maven.publish)
 }
 
 android {
-  namespace = "arcanegolem.materialize"
-  compileSdk = 35
+  namespace = "arcanegolem.materialize.facade"
+  compileSdk = 37
 
   defaultConfig {
     minSdk = 24
@@ -26,11 +25,8 @@ android {
     }
   }
   compileOptions {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
-  }
-  kotlinOptions {
-    jvmTarget = "11"
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
   }
   publishing {
     singleVariant("release") {
@@ -41,15 +37,8 @@ android {
 }
 
 dependencies {
+  api(project(":materialize-compose"))
 
-  implementation(libs.androidx.core.ktx)
-  implementation(libs.androidx.lifecycle.runtime.ktx)
-  implementation(libs.androidx.activity.compose)
-  implementation(platform(libs.androidx.compose.bom))
-  implementation(libs.androidx.ui)
-  implementation(libs.androidx.ui.graphics)
-  implementation(libs.androidx.ui.tooling.preview)
-  implementation(libs.androidx.material3)
   testImplementation(libs.junit)
   androidTestImplementation(libs.androidx.junit)
   androidTestImplementation(libs.androidx.espresso.core)
@@ -57,12 +46,6 @@ dependencies {
   androidTestImplementation(libs.androidx.ui.test.junit4)
   debugImplementation(libs.androidx.ui.tooling)
   debugImplementation(libs.androidx.ui.test.manifest)
-
-  implementation(platform(libs.coil.bom))
-  implementation(libs.coil.compose)
-
-  implementation(libs.retrofit)
-  implementation(libs.okhttp)
 }
 
 version = "1.1.0"

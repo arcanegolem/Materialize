@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="materialize-core">
+    <output-path>$PROJECT_DIR$/materialize-core/build/libs</output-path>
+    <root id="archive" name="materialize-core.jar">
+      <element id="module-output" name="Materialize.materialize-core.androidMain" />
+    </root>
+  </artifact>
+</component>

@@ -1,0 +1,25 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.arcanegolem:materialize-filekit>
+final class arcanegolem.materialize.filekit/FileKitPdfSource : arcanegolem.materialize.core/PdfDocumentSource { // arcanegolem.materialize.filekit/FileKitPdfSource|null[0]
+    constructor <init>(io.github.vinceglb.filekit/PlatformFile, kotlin/String) // arcanegolem.materialize.filekit/FileKitPdfSource.<init>|<init>(io.github.vinceglb.filekit.PlatformFile;kotlin.String){}[0]
+
+    final val file // arcanegolem.materialize.filekit/FileKitPdfSource.file|{}file[0]
+        final fun <get-file>(): io.github.vinceglb.filekit/PlatformFile // arcanegolem.materialize.filekit/FileKitPdfSource.file.<get-file>|<get-file>(){}[0]
+    final val identifier // arcanegolem.materialize.filekit/FileKitPdfSource.identifier|{}identifier[0]
+        final fun <get-identifier>(): kotlin/String // arcanegolem.materialize.filekit/FileKitPdfSource.identifier.<get-identifier>|<get-identifier>(){}[0]
+
+    final fun component1(): io.github.vinceglb.filekit/PlatformFile // arcanegolem.materialize.filekit/FileKitPdfSource.component1|component1(){}[0]
+    final fun component2(): kotlin/String // arcanegolem.materialize.filekit/FileKitPdfSource.component2|component2(){}[0]
+    final fun copy(io.github.vinceglb.filekit/PlatformFile = ..., kotlin/String = ...): arcanegolem.materialize.filekit/FileKitPdfSource // arcanegolem.materialize.filekit/FileKitPdfSource.copy|copy(io.github.vinceglb.filekit.PlatformFile;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.filekit/FileKitPdfSource.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // arcanegolem.materialize.filekit/FileKitPdfSource.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // arcanegolem.materialize.filekit/FileKitPdfSource.toString|toString(){}[0]
+}
+
+final fun (io.github.vinceglb.filekit/PlatformFile).arcanegolem.materialize.filekit/asPdfDocumentSource(kotlin/String): arcanegolem.materialize.core/PdfDocumentSource // arcanegolem.materialize.filekit/asPdfDocumentSource|asPdfDocumentSource@io.github.vinceglb.filekit.PlatformFile(kotlin.String){}[0]

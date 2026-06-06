@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="materialize-compose-1.1.0-SNAPSHOT">
+    <output-path>$PROJECT_DIR$/materialize-compose/build/libs</output-path>
+    <root id="archive" name="materialize-compose-1.1.0-SNAPSHOT.jar">
+      <element id="module-output" name="Materialize.materialize-compose.androidMain" />
+    </root>
+  </artifact>
+</component>

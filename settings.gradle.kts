@@ -20,5 +20,11 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Materialize"
-include(":app")
 include(":materialize")
+include(":materialize-core")
+include(":materialize-android")
+include(":materialize-compose")
+include(":materialize-filekit")
+include(":sample-kmp")
+include(":sample-kmp-android")
+include(":benchmark")

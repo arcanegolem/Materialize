@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="sample-kmp-1.1.0-SNAPSHOT">
+    <output-path>$PROJECT_DIR$/sample-kmp/build/libs</output-path>
+    <root id="archive" name="sample-kmp-1.1.0-SNAPSHOT.jar">
+      <element id="module-output" name="Materialize.sample-kmp.androidMain" />
+    </root>
+  </artifact>
+</component>

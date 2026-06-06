@@ -1,0 +1,762 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.arcanegolem:materialize-core>
+open annotation class arcanegolem.materialize.core/MaterializeExperimentalApi : kotlin/Annotation { // arcanegolem.materialize.core/MaterializeExperimentalApi|null[0]
+    constructor <init>() // arcanegolem.materialize.core/MaterializeExperimentalApi.<init>|<init>(){}[0]
+}
+
+abstract interface <#A: kotlin/Any?, #B: kotlin/Any?> arcanegolem.materialize.core/PdfDocumentInteractor { // arcanegolem.materialize.core/PdfDocumentInteractor|null[0]
+    abstract suspend fun open(#A): arcanegolem.materialize.core/PdfOpenResult<#B> // arcanegolem.materialize.core/PdfDocumentInteractor.open|open(1:0){}[0]
+}
+
+abstract interface <#A: kotlin/Any?> arcanegolem.materialize.core/PdfDocumentSession { // arcanegolem.materialize.core/PdfDocumentSession|null[0]
+    abstract val identifier // arcanegolem.materialize.core/PdfDocumentSession.identifier|{}identifier[0]
+        abstract fun <get-identifier>(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSession.identifier.<get-identifier>|<get-identifier>(){}[0]
+    abstract val isClosed // arcanegolem.materialize.core/PdfDocumentSession.isClosed|{}isClosed[0]
+        abstract fun <get-isClosed>(): kotlin/Boolean // arcanegolem.materialize.core/PdfDocumentSession.isClosed.<get-isClosed>|<get-isClosed>(){}[0]
+    abstract val pageCount // arcanegolem.materialize.core/PdfDocumentSession.pageCount|{}pageCount[0]
+        abstract fun <get-pageCount>(): kotlin/Int // arcanegolem.materialize.core/PdfDocumentSession.pageCount.<get-pageCount>|<get-pageCount>(){}[0]
+
+    abstract fun close() // arcanegolem.materialize.core/PdfDocumentSession.close|close(){}[0]
+    abstract fun pageInfo(kotlin/Int): arcanegolem.materialize.core/PdfPageInfo? // arcanegolem.materialize.core/PdfDocumentSession.pageInfo|pageInfo(kotlin.Int){}[0]
+    abstract suspend fun renderPage(arcanegolem.materialize.core/PdfPageRenderRequest): arcanegolem.materialize.core/PdfRenderResult<#A> // arcanegolem.materialize.core/PdfDocumentSession.renderPage|renderPage(arcanegolem.materialize.core.PdfPageRenderRequest){}[0]
+    abstract suspend fun renderTile(arcanegolem.materialize.core/PdfPageTileRequest): arcanegolem.materialize.core/PdfRenderResult<#A> // arcanegolem.materialize.core/PdfDocumentSession.renderTile|renderTile(arcanegolem.materialize.core.PdfPageTileRequest){}[0]
+}
+
+abstract interface arcanegolem.materialize.core/PdfCacheStore { // arcanegolem.materialize.core/PdfCacheStore|null[0]
+    abstract suspend fun write(kotlin/String, kotlin/ByteArray): arcanegolem.materialize.core/PdfCacheWriteResult // arcanegolem.materialize.core/PdfCacheStore.write|write(kotlin.String;kotlin.ByteArray){}[0]
+    open suspend fun cachedPathFor(kotlin/String): kotlin/String? // arcanegolem.materialize.core/PdfCacheStore.cachedPathFor|cachedPathFor(kotlin.String){}[0]
+    open suspend fun read(kotlin/String): arcanegolem.materialize.core/PdfCacheReadResult // arcanegolem.materialize.core/PdfCacheStore.read|read(kotlin.String){}[0]
+}
+
+abstract interface arcanegolem.materialize.core/PdfDocumentLoader { // arcanegolem.materialize.core/PdfDocumentLoader|null[0]
+    abstract suspend fun load(arcanegolem.materialize.core/PdfDocumentSource): arcanegolem.materialize.core/PdfLoadResult // arcanegolem.materialize.core/PdfDocumentLoader.load|load(arcanegolem.materialize.core.PdfDocumentSource){}[0]
+}
+
+abstract interface arcanegolem.materialize.core/PdfDocumentSource { // arcanegolem.materialize.core/PdfDocumentSource|null[0]
+    abstract val identifier // arcanegolem.materialize.core/PdfDocumentSource.identifier|{}identifier[0]
+        abstract fun <get-identifier>(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.identifier.<get-identifier>|<get-identifier>(){}[0]
+
+    final class Bytes : arcanegolem.materialize.core/PdfDocumentSource { // arcanegolem.materialize.core/PdfDocumentSource.Bytes|null[0]
+        constructor <init>(kotlin/ByteArray, kotlin/String) // arcanegolem.materialize.core/PdfDocumentSource.Bytes.<init>|<init>(kotlin.ByteArray;kotlin.String){}[0]
+
+        final val bytes // arcanegolem.materialize.core/PdfDocumentSource.Bytes.bytes|{}bytes[0]
+            final fun <get-bytes>(): kotlin/ByteArray // arcanegolem.materialize.core/PdfDocumentSource.Bytes.bytes.<get-bytes>|<get-bytes>(){}[0]
+        final val identifier // arcanegolem.materialize.core/PdfDocumentSource.Bytes.identifier|{}identifier[0]
+            final fun <get-identifier>(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.Bytes.identifier.<get-identifier>|<get-identifier>(){}[0]
+
+        final fun component1(): kotlin/ByteArray // arcanegolem.materialize.core/PdfDocumentSource.Bytes.component1|component1(){}[0]
+        final fun component2(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.Bytes.component2|component2(){}[0]
+        final fun copy(kotlin/ByteArray = ..., kotlin/String = ...): arcanegolem.materialize.core/PdfDocumentSource.Bytes // arcanegolem.materialize.core/PdfDocumentSource.Bytes.copy|copy(kotlin.ByteArray;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfDocumentSource.Bytes.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfDocumentSource.Bytes.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.Bytes.toString|toString(){}[0]
+    }
+
+    final class FilePath : arcanegolem.materialize.core/PdfDocumentSource { // arcanegolem.materialize.core/PdfDocumentSource.FilePath|null[0]
+        constructor <init>(kotlin/String, kotlin/String) // arcanegolem.materialize.core/PdfDocumentSource.FilePath.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+        final val identifier // arcanegolem.materialize.core/PdfDocumentSource.FilePath.identifier|{}identifier[0]
+            final fun <get-identifier>(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.FilePath.identifier.<get-identifier>|<get-identifier>(){}[0]
+        final val path // arcanegolem.materialize.core/PdfDocumentSource.FilePath.path|{}path[0]
+            final fun <get-path>(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.FilePath.path.<get-path>|<get-path>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.FilePath.component1|component1(){}[0]
+        final fun component2(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.FilePath.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ...): arcanegolem.materialize.core/PdfDocumentSource.FilePath // arcanegolem.materialize.core/PdfDocumentSource.FilePath.copy|copy(kotlin.String;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfDocumentSource.FilePath.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfDocumentSource.FilePath.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.FilePath.toString|toString(){}[0]
+    }
+
+    final class Url : arcanegolem.materialize.core/PdfDocumentSource { // arcanegolem.materialize.core/PdfDocumentSource.Url|null[0]
+        constructor <init>(kotlin/String, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // arcanegolem.materialize.core/PdfDocumentSource.Url.<init>|<init>(kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
+        final val headers // arcanegolem.materialize.core/PdfDocumentSource.Url.headers|{}headers[0]
+            final fun <get-headers>(): kotlin.collections/Map<kotlin/String, kotlin/String> // arcanegolem.materialize.core/PdfDocumentSource.Url.headers.<get-headers>|<get-headers>(){}[0]
+        final val identifier // arcanegolem.materialize.core/PdfDocumentSource.Url.identifier|{}identifier[0]
+            final fun <get-identifier>(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.Url.identifier.<get-identifier>|<get-identifier>(){}[0]
+        final val url // arcanegolem.materialize.core/PdfDocumentSource.Url.url|{}url[0]
+            final fun <get-url>(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.Url.url.<get-url>|<get-url>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.Url.component1|component1(){}[0]
+        final fun component2(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.Url.component2|component2(){}[0]
+        final fun component3(): kotlin.collections/Map<kotlin/String, kotlin/String> // arcanegolem.materialize.core/PdfDocumentSource.Url.component3|component3(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ...): arcanegolem.materialize.core/PdfDocumentSource.Url // arcanegolem.materialize.core/PdfDocumentSource.Url.copy|copy(kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfDocumentSource.Url.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfDocumentSource.Url.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfDocumentSource.Url.toString|toString(){}[0]
+    }
+}
+
+sealed interface <#A: out kotlin/Any?> arcanegolem.materialize.core/PdfOpenResult { // arcanegolem.materialize.core/PdfOpenResult|null[0]
+    final class <#A1: kotlin/Any?> Success : arcanegolem.materialize.core/PdfOpenResult<#A1> { // arcanegolem.materialize.core/PdfOpenResult.Success|null[0]
+        constructor <init>(arcanegolem.materialize.core/PdfDocumentSession<#A1>) // arcanegolem.materialize.core/PdfOpenResult.Success.<init>|<init>(arcanegolem.materialize.core.PdfDocumentSession<1:0>){}[0]
+
+        final val document // arcanegolem.materialize.core/PdfOpenResult.Success.document|{}document[0]
+            final fun <get-document>(): arcanegolem.materialize.core/PdfDocumentSession<#A1> // arcanegolem.materialize.core/PdfOpenResult.Success.document.<get-document>|<get-document>(){}[0]
+
+        final fun component1(): arcanegolem.materialize.core/PdfDocumentSession<#A1> // arcanegolem.materialize.core/PdfOpenResult.Success.component1|component1(){}[0]
+        final fun copy(arcanegolem.materialize.core/PdfDocumentSession<#A1> = ...): arcanegolem.materialize.core/PdfOpenResult.Success<#A1> // arcanegolem.materialize.core/PdfOpenResult.Success.copy|copy(arcanegolem.materialize.core.PdfDocumentSession<1:0>){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfOpenResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfOpenResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfOpenResult.Success.toString|toString(){}[0]
+    }
+
+    final class Failure : arcanegolem.materialize.core/PdfOpenResult<kotlin/Nothing> { // arcanegolem.materialize.core/PdfOpenResult.Failure|null[0]
+        constructor <init>(arcanegolem.materialize.core/MaterializeError) // arcanegolem.materialize.core/PdfOpenResult.Failure.<init>|<init>(arcanegolem.materialize.core.MaterializeError){}[0]
+
+        final val error // arcanegolem.materialize.core/PdfOpenResult.Failure.error|{}error[0]
+            final fun <get-error>(): arcanegolem.materialize.core/MaterializeError // arcanegolem.materialize.core/PdfOpenResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): arcanegolem.materialize.core/MaterializeError // arcanegolem.materialize.core/PdfOpenResult.Failure.component1|component1(){}[0]
+        final fun copy(arcanegolem.materialize.core/MaterializeError = ...): arcanegolem.materialize.core/PdfOpenResult.Failure // arcanegolem.materialize.core/PdfOpenResult.Failure.copy|copy(arcanegolem.materialize.core.MaterializeError){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfOpenResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfOpenResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfOpenResult.Failure.toString|toString(){}[0]
+    }
+}
+
+sealed interface <#A: out kotlin/Any?> arcanegolem.materialize.core/PdfRenderResult { // arcanegolem.materialize.core/PdfRenderResult|null[0]
+    final class <#A1: kotlin/Any?> Success : arcanegolem.materialize.core/PdfRenderResult<#A1> { // arcanegolem.materialize.core/PdfRenderResult.Success|null[0]
+        constructor <init>(#A1, arcanegolem.materialize.core/PdfPageInfo) // arcanegolem.materialize.core/PdfRenderResult.Success.<init>|<init>(1:0;arcanegolem.materialize.core.PdfPageInfo){}[0]
+
+        final val image // arcanegolem.materialize.core/PdfRenderResult.Success.image|{}image[0]
+            final fun <get-image>(): #A1 // arcanegolem.materialize.core/PdfRenderResult.Success.image.<get-image>|<get-image>(){}[0]
+        final val pageInfo // arcanegolem.materialize.core/PdfRenderResult.Success.pageInfo|{}pageInfo[0]
+            final fun <get-pageInfo>(): arcanegolem.materialize.core/PdfPageInfo // arcanegolem.materialize.core/PdfRenderResult.Success.pageInfo.<get-pageInfo>|<get-pageInfo>(){}[0]
+
+        final fun component1(): #A1 // arcanegolem.materialize.core/PdfRenderResult.Success.component1|component1(){}[0]
+        final fun component2(): arcanegolem.materialize.core/PdfPageInfo // arcanegolem.materialize.core/PdfRenderResult.Success.component2|component2(){}[0]
+        final fun copy(#A1 = ..., arcanegolem.materialize.core/PdfPageInfo = ...): arcanegolem.materialize.core/PdfRenderResult.Success<#A1> // arcanegolem.materialize.core/PdfRenderResult.Success.copy|copy(1:0;arcanegolem.materialize.core.PdfPageInfo){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfRenderResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfRenderResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfRenderResult.Success.toString|toString(){}[0]
+    }
+
+    final class Failure : arcanegolem.materialize.core/PdfRenderResult<kotlin/Nothing> { // arcanegolem.materialize.core/PdfRenderResult.Failure|null[0]
+        constructor <init>(arcanegolem.materialize.core/MaterializeError) // arcanegolem.materialize.core/PdfRenderResult.Failure.<init>|<init>(arcanegolem.materialize.core.MaterializeError){}[0]
+
+        final val error // arcanegolem.materialize.core/PdfRenderResult.Failure.error|{}error[0]
+            final fun <get-error>(): arcanegolem.materialize.core/MaterializeError // arcanegolem.materialize.core/PdfRenderResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): arcanegolem.materialize.core/MaterializeError // arcanegolem.materialize.core/PdfRenderResult.Failure.component1|component1(){}[0]
+        final fun copy(arcanegolem.materialize.core/MaterializeError = ...): arcanegolem.materialize.core/PdfRenderResult.Failure // arcanegolem.materialize.core/PdfRenderResult.Failure.copy|copy(arcanegolem.materialize.core.MaterializeError){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfRenderResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfRenderResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfRenderResult.Failure.toString|toString(){}[0]
+    }
+}
+
+sealed interface arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError|null[0]
+    abstract val cause // arcanegolem.materialize.core/MaterializeError.cause|{}cause[0]
+        abstract fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.cause.<get-cause>|<get-cause>(){}[0]
+    abstract val message // arcanegolem.materialize.core/MaterializeError.message|{}message[0]
+        abstract fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.message.<get-message>|<get-message>(){}[0]
+
+    final class CacheReadFailed : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.CacheReadFailed|null[0]
+        constructor <init>(kotlin/String, kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.CacheReadFailed.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.CacheReadFailed.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.CacheReadFailed.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.CacheReadFailed.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.CacheReadFailed.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/MaterializeError.CacheReadFailed.component1|component1(){}[0]
+        final fun component2(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.CacheReadFailed.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.CacheReadFailed // arcanegolem.materialize.core/MaterializeError.CacheReadFailed.copy|copy(kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.CacheReadFailed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.CacheReadFailed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.CacheReadFailed.toString|toString(){}[0]
+    }
+
+    final class CacheWriteFailed : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.CacheWriteFailed|null[0]
+        constructor <init>(kotlin/String, kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.CacheWriteFailed.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.CacheWriteFailed.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.CacheWriteFailed.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.CacheWriteFailed.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.CacheWriteFailed.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/MaterializeError.CacheWriteFailed.component1|component1(){}[0]
+        final fun component2(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.CacheWriteFailed.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.CacheWriteFailed // arcanegolem.materialize.core/MaterializeError.CacheWriteFailed.copy|copy(kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.CacheWriteFailed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.CacheWriteFailed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.CacheWriteFailed.toString|toString(){}[0]
+    }
+
+    final class Cancelled : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.Cancelled|null[0]
+        constructor <init>(kotlin/String = ..., kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.Cancelled.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.Cancelled.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.Cancelled.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.Cancelled.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.Cancelled.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/MaterializeError.Cancelled.component1|component1(){}[0]
+        final fun component2(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.Cancelled.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.Cancelled // arcanegolem.materialize.core/MaterializeError.Cancelled.copy|copy(kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.Cancelled.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.Cancelled.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.Cancelled.toString|toString(){}[0]
+    }
+
+    final class CorruptDocument : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.CorruptDocument|null[0]
+        constructor <init>(kotlin/String, kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.CorruptDocument.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.CorruptDocument.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.CorruptDocument.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.CorruptDocument.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.CorruptDocument.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/MaterializeError.CorruptDocument.component1|component1(){}[0]
+        final fun component2(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.CorruptDocument.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.CorruptDocument // arcanegolem.materialize.core/MaterializeError.CorruptDocument.copy|copy(kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.CorruptDocument.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.CorruptDocument.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.CorruptDocument.toString|toString(){}[0]
+    }
+
+    final class HttpStatus : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.HttpStatus|null[0]
+        constructor <init>(kotlin/Int, kotlin/String, kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.HttpStatus.<init>|<init>(kotlin.Int;kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.HttpStatus.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.HttpStatus.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.HttpStatus.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.HttpStatus.message.<get-message>|<get-message>(){}[0]
+        final val statusCode // arcanegolem.materialize.core/MaterializeError.HttpStatus.statusCode|{}statusCode[0]
+            final fun <get-statusCode>(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.HttpStatus.statusCode.<get-statusCode>|<get-statusCode>(){}[0]
+
+        final fun component1(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.HttpStatus.component1|component1(){}[0]
+        final fun component2(): kotlin/String // arcanegolem.materialize.core/MaterializeError.HttpStatus.component2|component2(){}[0]
+        final fun component3(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.HttpStatus.component3|component3(){}[0]
+        final fun copy(kotlin/Int = ..., kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.HttpStatus // arcanegolem.materialize.core/MaterializeError.HttpStatus.copy|copy(kotlin.Int;kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.HttpStatus.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.HttpStatus.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.HttpStatus.toString|toString(){}[0]
+    }
+
+    final class Network : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.Network|null[0]
+        constructor <init>(kotlin/String, kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.Network.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.Network.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.Network.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.Network.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.Network.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/MaterializeError.Network.component1|component1(){}[0]
+        final fun component2(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.Network.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.Network // arcanegolem.materialize.core/MaterializeError.Network.copy|copy(kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.Network.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.Network.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.Network.toString|toString(){}[0]
+    }
+
+    final class PageOutOfRange : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.PageOutOfRange|null[0]
+        constructor <init>(kotlin/Int, kotlin/Int, kotlin/String = ..., kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.message.<get-message>|<get-message>(){}[0]
+        final val pageCount // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.pageCount|{}pageCount[0]
+            final fun <get-pageCount>(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.pageCount.<get-pageCount>|<get-pageCount>(){}[0]
+        final val requestedPageIndex // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.requestedPageIndex|{}requestedPageIndex[0]
+            final fun <get-requestedPageIndex>(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.requestedPageIndex.<get-requestedPageIndex>|<get-requestedPageIndex>(){}[0]
+
+        final fun component1(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.component1|component1(){}[0]
+        final fun component2(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.component2|component2(){}[0]
+        final fun component3(): kotlin/String // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.component3|component3(){}[0]
+        final fun component4(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.component4|component4(){}[0]
+        final fun copy(kotlin/Int = ..., kotlin/Int = ..., kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.PageOutOfRange // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.copy|copy(kotlin.Int;kotlin.Int;kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.PageOutOfRange.toString|toString(){}[0]
+    }
+
+    final class PasswordProtectedDocument : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument|null[0]
+        constructor <init>(kotlin/String, kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument.component1|component1(){}[0]
+        final fun component2(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument // arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument.copy|copy(kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.PasswordProtectedDocument.toString|toString(){}[0]
+    }
+
+    final class PermissionDenied : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.PermissionDenied|null[0]
+        constructor <init>(kotlin/String, kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.PermissionDenied.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.PermissionDenied.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.PermissionDenied.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.PermissionDenied.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.PermissionDenied.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/MaterializeError.PermissionDenied.component1|component1(){}[0]
+        final fun component2(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.PermissionDenied.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.PermissionDenied // arcanegolem.materialize.core/MaterializeError.PermissionDenied.copy|copy(kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.PermissionDenied.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.PermissionDenied.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.PermissionDenied.toString|toString(){}[0]
+    }
+
+    final class RenderFailed : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.RenderFailed|null[0]
+        constructor <init>(kotlin/Int? = ..., kotlin/String, kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.RenderFailed.<init>|<init>(kotlin.Int?;kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.RenderFailed.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.RenderFailed.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.RenderFailed.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.RenderFailed.message.<get-message>|<get-message>(){}[0]
+        final val pageIndex // arcanegolem.materialize.core/MaterializeError.RenderFailed.pageIndex|{}pageIndex[0]
+            final fun <get-pageIndex>(): kotlin/Int? // arcanegolem.materialize.core/MaterializeError.RenderFailed.pageIndex.<get-pageIndex>|<get-pageIndex>(){}[0]
+
+        final fun component1(): kotlin/Int? // arcanegolem.materialize.core/MaterializeError.RenderFailed.component1|component1(){}[0]
+        final fun component2(): kotlin/String // arcanegolem.materialize.core/MaterializeError.RenderFailed.component2|component2(){}[0]
+        final fun component3(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.RenderFailed.component3|component3(){}[0]
+        final fun copy(kotlin/Int? = ..., kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.RenderFailed // arcanegolem.materialize.core/MaterializeError.RenderFailed.copy|copy(kotlin.Int?;kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.RenderFailed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.RenderFailed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.RenderFailed.toString|toString(){}[0]
+    }
+
+    final class SourceUnavailable : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.SourceUnavailable|null[0]
+        constructor <init>(kotlin/String, kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.SourceUnavailable.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.SourceUnavailable.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.SourceUnavailable.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.SourceUnavailable.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.SourceUnavailable.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/MaterializeError.SourceUnavailable.component1|component1(){}[0]
+        final fun component2(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.SourceUnavailable.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.SourceUnavailable // arcanegolem.materialize.core/MaterializeError.SourceUnavailable.copy|copy(kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.SourceUnavailable.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.SourceUnavailable.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.SourceUnavailable.toString|toString(){}[0]
+    }
+
+    final class Unknown : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.Unknown|null[0]
+        constructor <init>(kotlin/String, kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.Unknown.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.Unknown.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.Unknown.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.Unknown.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.Unknown.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/MaterializeError.Unknown.component1|component1(){}[0]
+        final fun component2(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.Unknown.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.Unknown // arcanegolem.materialize.core/MaterializeError.Unknown.copy|copy(kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.Unknown.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.Unknown.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.Unknown.toString|toString(){}[0]
+    }
+
+    final class UnsupportedDocument : arcanegolem.materialize.core/MaterializeError { // arcanegolem.materialize.core/MaterializeError.UnsupportedDocument|null[0]
+        constructor <init>(kotlin/String, kotlin/Throwable? = ...) // arcanegolem.materialize.core/MaterializeError.UnsupportedDocument.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // arcanegolem.materialize.core/MaterializeError.UnsupportedDocument.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.UnsupportedDocument.cause.<get-cause>|<get-cause>(){}[0]
+        final val message // arcanegolem.materialize.core/MaterializeError.UnsupportedDocument.message|{}message[0]
+            final fun <get-message>(): kotlin/String // arcanegolem.materialize.core/MaterializeError.UnsupportedDocument.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/MaterializeError.UnsupportedDocument.component1|component1(){}[0]
+        final fun component2(): kotlin/Throwable? // arcanegolem.materialize.core/MaterializeError.UnsupportedDocument.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/Throwable? = ...): arcanegolem.materialize.core/MaterializeError.UnsupportedDocument // arcanegolem.materialize.core/MaterializeError.UnsupportedDocument.copy|copy(kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/MaterializeError.UnsupportedDocument.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/MaterializeError.UnsupportedDocument.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/MaterializeError.UnsupportedDocument.toString|toString(){}[0]
+    }
+}
+
+sealed interface arcanegolem.materialize.core/PdfCacheReadResult { // arcanegolem.materialize.core/PdfCacheReadResult|null[0]
+    final class Bytes : arcanegolem.materialize.core/PdfCacheReadResult { // arcanegolem.materialize.core/PdfCacheReadResult.Bytes|null[0]
+        constructor <init>(kotlin/ByteArray, kotlin/String) // arcanegolem.materialize.core/PdfCacheReadResult.Bytes.<init>|<init>(kotlin.ByteArray;kotlin.String){}[0]
+
+        final val bytes // arcanegolem.materialize.core/PdfCacheReadResult.Bytes.bytes|{}bytes[0]
+            final fun <get-bytes>(): kotlin/ByteArray // arcanegolem.materialize.core/PdfCacheReadResult.Bytes.bytes.<get-bytes>|<get-bytes>(){}[0]
+        final val identifier // arcanegolem.materialize.core/PdfCacheReadResult.Bytes.identifier|{}identifier[0]
+            final fun <get-identifier>(): kotlin/String // arcanegolem.materialize.core/PdfCacheReadResult.Bytes.identifier.<get-identifier>|<get-identifier>(){}[0]
+
+        final fun component1(): kotlin/ByteArray // arcanegolem.materialize.core/PdfCacheReadResult.Bytes.component1|component1(){}[0]
+        final fun component2(): kotlin/String // arcanegolem.materialize.core/PdfCacheReadResult.Bytes.component2|component2(){}[0]
+        final fun copy(kotlin/ByteArray = ..., kotlin/String = ...): arcanegolem.materialize.core/PdfCacheReadResult.Bytes // arcanegolem.materialize.core/PdfCacheReadResult.Bytes.copy|copy(kotlin.ByteArray;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheReadResult.Bytes.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfCacheReadResult.Bytes.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfCacheReadResult.Bytes.toString|toString(){}[0]
+    }
+
+    final class CachedPath : arcanegolem.materialize.core/PdfCacheReadResult { // arcanegolem.materialize.core/PdfCacheReadResult.CachedPath|null[0]
+        constructor <init>(kotlin/String, kotlin/String) // arcanegolem.materialize.core/PdfCacheReadResult.CachedPath.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+        final val identifier // arcanegolem.materialize.core/PdfCacheReadResult.CachedPath.identifier|{}identifier[0]
+            final fun <get-identifier>(): kotlin/String // arcanegolem.materialize.core/PdfCacheReadResult.CachedPath.identifier.<get-identifier>|<get-identifier>(){}[0]
+        final val path // arcanegolem.materialize.core/PdfCacheReadResult.CachedPath.path|{}path[0]
+            final fun <get-path>(): kotlin/String // arcanegolem.materialize.core/PdfCacheReadResult.CachedPath.path.<get-path>|<get-path>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/PdfCacheReadResult.CachedPath.component1|component1(){}[0]
+        final fun component2(): kotlin/String // arcanegolem.materialize.core/PdfCacheReadResult.CachedPath.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ...): arcanegolem.materialize.core/PdfCacheReadResult.CachedPath // arcanegolem.materialize.core/PdfCacheReadResult.CachedPath.copy|copy(kotlin.String;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheReadResult.CachedPath.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfCacheReadResult.CachedPath.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfCacheReadResult.CachedPath.toString|toString(){}[0]
+    }
+
+    final class Failure : arcanegolem.materialize.core/PdfCacheReadResult { // arcanegolem.materialize.core/PdfCacheReadResult.Failure|null[0]
+        constructor <init>(arcanegolem.materialize.core/MaterializeError) // arcanegolem.materialize.core/PdfCacheReadResult.Failure.<init>|<init>(arcanegolem.materialize.core.MaterializeError){}[0]
+
+        final val error // arcanegolem.materialize.core/PdfCacheReadResult.Failure.error|{}error[0]
+            final fun <get-error>(): arcanegolem.materialize.core/MaterializeError // arcanegolem.materialize.core/PdfCacheReadResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): arcanegolem.materialize.core/MaterializeError // arcanegolem.materialize.core/PdfCacheReadResult.Failure.component1|component1(){}[0]
+        final fun copy(arcanegolem.materialize.core/MaterializeError = ...): arcanegolem.materialize.core/PdfCacheReadResult.Failure // arcanegolem.materialize.core/PdfCacheReadResult.Failure.copy|copy(arcanegolem.materialize.core.MaterializeError){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheReadResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfCacheReadResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfCacheReadResult.Failure.toString|toString(){}[0]
+    }
+
+    final object Miss : arcanegolem.materialize.core/PdfCacheReadResult { // arcanegolem.materialize.core/PdfCacheReadResult.Miss|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheReadResult.Miss.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfCacheReadResult.Miss.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfCacheReadResult.Miss.toString|toString(){}[0]
+    }
+}
+
+sealed interface arcanegolem.materialize.core/PdfCacheWriteResult { // arcanegolem.materialize.core/PdfCacheWriteResult|null[0]
+    final class Failure : arcanegolem.materialize.core/PdfCacheWriteResult { // arcanegolem.materialize.core/PdfCacheWriteResult.Failure|null[0]
+        constructor <init>(arcanegolem.materialize.core/MaterializeError) // arcanegolem.materialize.core/PdfCacheWriteResult.Failure.<init>|<init>(arcanegolem.materialize.core.MaterializeError){}[0]
+
+        final val error // arcanegolem.materialize.core/PdfCacheWriteResult.Failure.error|{}error[0]
+            final fun <get-error>(): arcanegolem.materialize.core/MaterializeError // arcanegolem.materialize.core/PdfCacheWriteResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): arcanegolem.materialize.core/MaterializeError // arcanegolem.materialize.core/PdfCacheWriteResult.Failure.component1|component1(){}[0]
+        final fun copy(arcanegolem.materialize.core/MaterializeError = ...): arcanegolem.materialize.core/PdfCacheWriteResult.Failure // arcanegolem.materialize.core/PdfCacheWriteResult.Failure.copy|copy(arcanegolem.materialize.core.MaterializeError){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheWriteResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfCacheWriteResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfCacheWriteResult.Failure.toString|toString(){}[0]
+    }
+
+    final class Success : arcanegolem.materialize.core/PdfCacheWriteResult { // arcanegolem.materialize.core/PdfCacheWriteResult.Success|null[0]
+        constructor <init>(kotlin/String? = ...) // arcanegolem.materialize.core/PdfCacheWriteResult.Success.<init>|<init>(kotlin.String?){}[0]
+
+        final val path // arcanegolem.materialize.core/PdfCacheWriteResult.Success.path|{}path[0]
+            final fun <get-path>(): kotlin/String? // arcanegolem.materialize.core/PdfCacheWriteResult.Success.path.<get-path>|<get-path>(){}[0]
+
+        final fun component1(): kotlin/String? // arcanegolem.materialize.core/PdfCacheWriteResult.Success.component1|component1(){}[0]
+        final fun copy(kotlin/String? = ...): arcanegolem.materialize.core/PdfCacheWriteResult.Success // arcanegolem.materialize.core/PdfCacheWriteResult.Success.copy|copy(kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheWriteResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfCacheWriteResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfCacheWriteResult.Success.toString|toString(){}[0]
+    }
+}
+
+sealed interface arcanegolem.materialize.core/PdfLoadResult { // arcanegolem.materialize.core/PdfLoadResult|null[0]
+    final class Bytes : arcanegolem.materialize.core/PdfLoadResult { // arcanegolem.materialize.core/PdfLoadResult.Bytes|null[0]
+        constructor <init>(kotlin/ByteArray, kotlin/String, kotlin/String? = ...) // arcanegolem.materialize.core/PdfLoadResult.Bytes.<init>|<init>(kotlin.ByteArray;kotlin.String;kotlin.String?){}[0]
+
+        final val bytes // arcanegolem.materialize.core/PdfLoadResult.Bytes.bytes|{}bytes[0]
+            final fun <get-bytes>(): kotlin/ByteArray // arcanegolem.materialize.core/PdfLoadResult.Bytes.bytes.<get-bytes>|<get-bytes>(){}[0]
+        final val cachePath // arcanegolem.materialize.core/PdfLoadResult.Bytes.cachePath|{}cachePath[0]
+            final fun <get-cachePath>(): kotlin/String? // arcanegolem.materialize.core/PdfLoadResult.Bytes.cachePath.<get-cachePath>|<get-cachePath>(){}[0]
+        final val identifier // arcanegolem.materialize.core/PdfLoadResult.Bytes.identifier|{}identifier[0]
+            final fun <get-identifier>(): kotlin/String // arcanegolem.materialize.core/PdfLoadResult.Bytes.identifier.<get-identifier>|<get-identifier>(){}[0]
+
+        final fun component1(): kotlin/ByteArray // arcanegolem.materialize.core/PdfLoadResult.Bytes.component1|component1(){}[0]
+        final fun component2(): kotlin/String // arcanegolem.materialize.core/PdfLoadResult.Bytes.component2|component2(){}[0]
+        final fun component3(): kotlin/String? // arcanegolem.materialize.core/PdfLoadResult.Bytes.component3|component3(){}[0]
+        final fun copy(kotlin/ByteArray = ..., kotlin/String = ..., kotlin/String? = ...): arcanegolem.materialize.core/PdfLoadResult.Bytes // arcanegolem.materialize.core/PdfLoadResult.Bytes.copy|copy(kotlin.ByteArray;kotlin.String;kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfLoadResult.Bytes.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfLoadResult.Bytes.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfLoadResult.Bytes.toString|toString(){}[0]
+    }
+
+    final class CachedPath : arcanegolem.materialize.core/PdfLoadResult { // arcanegolem.materialize.core/PdfLoadResult.CachedPath|null[0]
+        constructor <init>(kotlin/String, kotlin/String) // arcanegolem.materialize.core/PdfLoadResult.CachedPath.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+        final val identifier // arcanegolem.materialize.core/PdfLoadResult.CachedPath.identifier|{}identifier[0]
+            final fun <get-identifier>(): kotlin/String // arcanegolem.materialize.core/PdfLoadResult.CachedPath.identifier.<get-identifier>|<get-identifier>(){}[0]
+        final val path // arcanegolem.materialize.core/PdfLoadResult.CachedPath.path|{}path[0]
+            final fun <get-path>(): kotlin/String // arcanegolem.materialize.core/PdfLoadResult.CachedPath.path.<get-path>|<get-path>(){}[0]
+
+        final fun component1(): kotlin/String // arcanegolem.materialize.core/PdfLoadResult.CachedPath.component1|component1(){}[0]
+        final fun component2(): kotlin/String // arcanegolem.materialize.core/PdfLoadResult.CachedPath.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ...): arcanegolem.materialize.core/PdfLoadResult.CachedPath // arcanegolem.materialize.core/PdfLoadResult.CachedPath.copy|copy(kotlin.String;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfLoadResult.CachedPath.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfLoadResult.CachedPath.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfLoadResult.CachedPath.toString|toString(){}[0]
+    }
+
+    final class Failure : arcanegolem.materialize.core/PdfLoadResult { // arcanegolem.materialize.core/PdfLoadResult.Failure|null[0]
+        constructor <init>(arcanegolem.materialize.core/MaterializeError) // arcanegolem.materialize.core/PdfLoadResult.Failure.<init>|<init>(arcanegolem.materialize.core.MaterializeError){}[0]
+
+        final val error // arcanegolem.materialize.core/PdfLoadResult.Failure.error|{}error[0]
+            final fun <get-error>(): arcanegolem.materialize.core/MaterializeError // arcanegolem.materialize.core/PdfLoadResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): arcanegolem.materialize.core/MaterializeError // arcanegolem.materialize.core/PdfLoadResult.Failure.component1|component1(){}[0]
+        final fun copy(arcanegolem.materialize.core/MaterializeError = ...): arcanegolem.materialize.core/PdfLoadResult.Failure // arcanegolem.materialize.core/PdfLoadResult.Failure.copy|copy(arcanegolem.materialize.core.MaterializeError){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfLoadResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfLoadResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfLoadResult.Failure.toString|toString(){}[0]
+    }
+}
+
+sealed interface arcanegolem.materialize.core/PdfViewerState { // arcanegolem.materialize.core/PdfViewerState|null[0]
+    final class Failed : arcanegolem.materialize.core/PdfViewerState { // arcanegolem.materialize.core/PdfViewerState.Failed|null[0]
+        constructor <init>(arcanegolem.materialize.core/MaterializeError, kotlin/Boolean) // arcanegolem.materialize.core/PdfViewerState.Failed.<init>|<init>(arcanegolem.materialize.core.MaterializeError;kotlin.Boolean){}[0]
+
+        final val canRetry // arcanegolem.materialize.core/PdfViewerState.Failed.canRetry|{}canRetry[0]
+            final fun <get-canRetry>(): kotlin/Boolean // arcanegolem.materialize.core/PdfViewerState.Failed.canRetry.<get-canRetry>|<get-canRetry>(){}[0]
+        final val error // arcanegolem.materialize.core/PdfViewerState.Failed.error|{}error[0]
+            final fun <get-error>(): arcanegolem.materialize.core/MaterializeError // arcanegolem.materialize.core/PdfViewerState.Failed.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): arcanegolem.materialize.core/MaterializeError // arcanegolem.materialize.core/PdfViewerState.Failed.component1|component1(){}[0]
+        final fun component2(): kotlin/Boolean // arcanegolem.materialize.core/PdfViewerState.Failed.component2|component2(){}[0]
+        final fun copy(arcanegolem.materialize.core/MaterializeError = ..., kotlin/Boolean = ...): arcanegolem.materialize.core/PdfViewerState.Failed // arcanegolem.materialize.core/PdfViewerState.Failed.copy|copy(arcanegolem.materialize.core.MaterializeError;kotlin.Boolean){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfViewerState.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfViewerState.Failed.toString|toString(){}[0]
+    }
+
+    final class Loaded : arcanegolem.materialize.core/PdfViewerState { // arcanegolem.materialize.core/PdfViewerState.Loaded|null[0]
+        constructor <init>(kotlin/Int, kotlin/Int) // arcanegolem.materialize.core/PdfViewerState.Loaded.<init>|<init>(kotlin.Int;kotlin.Int){}[0]
+
+        final val currentPage // arcanegolem.materialize.core/PdfViewerState.Loaded.currentPage|{}currentPage[0]
+            final fun <get-currentPage>(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Loaded.currentPage.<get-currentPage>|<get-currentPage>(){}[0]
+        final val pageCount // arcanegolem.materialize.core/PdfViewerState.Loaded.pageCount|{}pageCount[0]
+            final fun <get-pageCount>(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Loaded.pageCount.<get-pageCount>|<get-pageCount>(){}[0]
+
+        final fun component1(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Loaded.component1|component1(){}[0]
+        final fun component2(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Loaded.component2|component2(){}[0]
+        final fun copy(kotlin/Int = ..., kotlin/Int = ...): arcanegolem.materialize.core/PdfViewerState.Loaded // arcanegolem.materialize.core/PdfViewerState.Loaded.copy|copy(kotlin.Int;kotlin.Int){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfViewerState.Loaded.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Loaded.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfViewerState.Loaded.toString|toString(){}[0]
+    }
+
+    final class Loading : arcanegolem.materialize.core/PdfViewerState { // arcanegolem.materialize.core/PdfViewerState.Loading|null[0]
+        constructor <init>(kotlin/Float? = ...) // arcanegolem.materialize.core/PdfViewerState.Loading.<init>|<init>(kotlin.Float?){}[0]
+
+        final val progress // arcanegolem.materialize.core/PdfViewerState.Loading.progress|{}progress[0]
+            final fun <get-progress>(): kotlin/Float? // arcanegolem.materialize.core/PdfViewerState.Loading.progress.<get-progress>|<get-progress>(){}[0]
+
+        final fun component1(): kotlin/Float? // arcanegolem.materialize.core/PdfViewerState.Loading.component1|component1(){}[0]
+        final fun copy(kotlin/Float? = ...): arcanegolem.materialize.core/PdfViewerState.Loading // arcanegolem.materialize.core/PdfViewerState.Loading.copy|copy(kotlin.Float?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfViewerState.Loading.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Loading.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfViewerState.Loading.toString|toString(){}[0]
+    }
+
+    final class Rendering : arcanegolem.materialize.core/PdfViewerState { // arcanegolem.materialize.core/PdfViewerState.Rendering|null[0]
+        constructor <init>(kotlin/Int, kotlin/Int) // arcanegolem.materialize.core/PdfViewerState.Rendering.<init>|<init>(kotlin.Int;kotlin.Int){}[0]
+
+        final val page // arcanegolem.materialize.core/PdfViewerState.Rendering.page|{}page[0]
+            final fun <get-page>(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Rendering.page.<get-page>|<get-page>(){}[0]
+        final val pageCount // arcanegolem.materialize.core/PdfViewerState.Rendering.pageCount|{}pageCount[0]
+            final fun <get-pageCount>(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Rendering.pageCount.<get-pageCount>|<get-pageCount>(){}[0]
+
+        final fun component1(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Rendering.component1|component1(){}[0]
+        final fun component2(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Rendering.component2|component2(){}[0]
+        final fun copy(kotlin/Int = ..., kotlin/Int = ...): arcanegolem.materialize.core/PdfViewerState.Rendering // arcanegolem.materialize.core/PdfViewerState.Rendering.copy|copy(kotlin.Int;kotlin.Int){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfViewerState.Rendering.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Rendering.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfViewerState.Rendering.toString|toString(){}[0]
+    }
+
+    final object Idle : arcanegolem.materialize.core/PdfViewerState { // arcanegolem.materialize.core/PdfViewerState.Idle|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfViewerState.Idle.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfViewerState.Idle.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfViewerState.Idle.toString|toString(){}[0]
+    }
+}
+
+final class arcanegolem.materialize.core/KtorPdfDocumentLoader : arcanegolem.materialize.core/PdfDocumentLoader { // arcanegolem.materialize.core/KtorPdfDocumentLoader|null[0]
+    constructor <init>(io.ktor.client/HttpClient = ..., arcanegolem.materialize.core/PdfCacheOptions = ...) // arcanegolem.materialize.core/KtorPdfDocumentLoader.<init>|<init>(io.ktor.client.HttpClient;arcanegolem.materialize.core.PdfCacheOptions){}[0]
+
+    final suspend fun load(arcanegolem.materialize.core/PdfDocumentSource): arcanegolem.materialize.core/PdfLoadResult // arcanegolem.materialize.core/KtorPdfDocumentLoader.load|load(arcanegolem.materialize.core.PdfDocumentSource){}[0]
+}
+
+final class arcanegolem.materialize.core/MemoryPdfCacheStore : arcanegolem.materialize.core/PdfCacheStore { // arcanegolem.materialize.core/MemoryPdfCacheStore|null[0]
+    constructor <init>() // arcanegolem.materialize.core/MemoryPdfCacheStore.<init>|<init>(){}[0]
+
+    final fun clear() // arcanegolem.materialize.core/MemoryPdfCacheStore.clear|clear(){}[0]
+    final suspend fun read(kotlin/String): arcanegolem.materialize.core/PdfCacheReadResult // arcanegolem.materialize.core/MemoryPdfCacheStore.read|read(kotlin.String){}[0]
+    final suspend fun write(kotlin/String, kotlin/ByteArray): arcanegolem.materialize.core/PdfCacheWriteResult // arcanegolem.materialize.core/MemoryPdfCacheStore.write|write(kotlin.String;kotlin.ByteArray){}[0]
+}
+
+final class arcanegolem.materialize.core/PdfCacheOptions { // arcanegolem.materialize.core/PdfCacheOptions|null[0]
+    constructor <init>(arcanegolem.materialize.core/PdfCacheStore? = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ...) // arcanegolem.materialize.core/PdfCacheOptions.<init>|<init>(arcanegolem.materialize.core.PdfCacheStore?;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final val failOnReadError // arcanegolem.materialize.core/PdfCacheOptions.failOnReadError|{}failOnReadError[0]
+        final fun <get-failOnReadError>(): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheOptions.failOnReadError.<get-failOnReadError>|<get-failOnReadError>(){}[0]
+    final val failOnWriteError // arcanegolem.materialize.core/PdfCacheOptions.failOnWriteError|{}failOnWriteError[0]
+        final fun <get-failOnWriteError>(): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheOptions.failOnWriteError.<get-failOnWriteError>|<get-failOnWriteError>(){}[0]
+    final val readEnabled // arcanegolem.materialize.core/PdfCacheOptions.readEnabled|{}readEnabled[0]
+        final fun <get-readEnabled>(): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheOptions.readEnabled.<get-readEnabled>|<get-readEnabled>(){}[0]
+    final val store // arcanegolem.materialize.core/PdfCacheOptions.store|{}store[0]
+        final fun <get-store>(): arcanegolem.materialize.core/PdfCacheStore? // arcanegolem.materialize.core/PdfCacheOptions.store.<get-store>|<get-store>(){}[0]
+    final val writeEnabled // arcanegolem.materialize.core/PdfCacheOptions.writeEnabled|{}writeEnabled[0]
+        final fun <get-writeEnabled>(): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheOptions.writeEnabled.<get-writeEnabled>|<get-writeEnabled>(){}[0]
+
+    final fun component1(): arcanegolem.materialize.core/PdfCacheStore? // arcanegolem.materialize.core/PdfCacheOptions.component1|component1(){}[0]
+    final fun component2(): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheOptions.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheOptions.component3|component3(){}[0]
+    final fun component4(): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheOptions.component4|component4(){}[0]
+    final fun component5(): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheOptions.component5|component5(){}[0]
+    final fun copy(arcanegolem.materialize.core/PdfCacheStore? = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): arcanegolem.materialize.core/PdfCacheOptions // arcanegolem.materialize.core/PdfCacheOptions.copy|copy(arcanegolem.materialize.core.PdfCacheStore?;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfCacheOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfCacheOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfCacheOptions.toString|toString(){}[0]
+
+    final object Companion { // arcanegolem.materialize.core/PdfCacheOptions.Companion|null[0]
+        final val Disabled // arcanegolem.materialize.core/PdfCacheOptions.Companion.Disabled|{}Disabled[0]
+            final fun <get-Disabled>(): arcanegolem.materialize.core/PdfCacheOptions // arcanegolem.materialize.core/PdfCacheOptions.Companion.Disabled.<get-Disabled>|<get-Disabled>(){}[0]
+    }
+}
+
+final class arcanegolem.materialize.core/PdfPageInfo { // arcanegolem.materialize.core/PdfPageInfo|null[0]
+    constructor <init>(kotlin/Int, kotlin/Int, kotlin/Int) // arcanegolem.materialize.core/PdfPageInfo.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+
+    final val heightPx // arcanegolem.materialize.core/PdfPageInfo.heightPx|{}heightPx[0]
+        final fun <get-heightPx>(): kotlin/Int // arcanegolem.materialize.core/PdfPageInfo.heightPx.<get-heightPx>|<get-heightPx>(){}[0]
+    final val pageIndex // arcanegolem.materialize.core/PdfPageInfo.pageIndex|{}pageIndex[0]
+        final fun <get-pageIndex>(): kotlin/Int // arcanegolem.materialize.core/PdfPageInfo.pageIndex.<get-pageIndex>|<get-pageIndex>(){}[0]
+    final val widthPx // arcanegolem.materialize.core/PdfPageInfo.widthPx|{}widthPx[0]
+        final fun <get-widthPx>(): kotlin/Int // arcanegolem.materialize.core/PdfPageInfo.widthPx.<get-widthPx>|<get-widthPx>(){}[0]
+
+    final fun component1(): kotlin/Int // arcanegolem.materialize.core/PdfPageInfo.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // arcanegolem.materialize.core/PdfPageInfo.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // arcanegolem.materialize.core/PdfPageInfo.component3|component3(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...): arcanegolem.materialize.core/PdfPageInfo // arcanegolem.materialize.core/PdfPageInfo.copy|copy(kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfPageInfo.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfPageInfo.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfPageInfo.toString|toString(){}[0]
+}
+
+final class arcanegolem.materialize.core/PdfPageRect { // arcanegolem.materialize.core/PdfPageRect|null[0]
+    constructor <init>(kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float) // arcanegolem.materialize.core/PdfPageRect.<init>|<init>(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+
+    final val bottom // arcanegolem.materialize.core/PdfPageRect.bottom|{}bottom[0]
+        final fun <get-bottom>(): kotlin/Float // arcanegolem.materialize.core/PdfPageRect.bottom.<get-bottom>|<get-bottom>(){}[0]
+    final val height // arcanegolem.materialize.core/PdfPageRect.height|{}height[0]
+        final fun <get-height>(): kotlin/Float // arcanegolem.materialize.core/PdfPageRect.height.<get-height>|<get-height>(){}[0]
+    final val left // arcanegolem.materialize.core/PdfPageRect.left|{}left[0]
+        final fun <get-left>(): kotlin/Float // arcanegolem.materialize.core/PdfPageRect.left.<get-left>|<get-left>(){}[0]
+    final val right // arcanegolem.materialize.core/PdfPageRect.right|{}right[0]
+        final fun <get-right>(): kotlin/Float // arcanegolem.materialize.core/PdfPageRect.right.<get-right>|<get-right>(){}[0]
+    final val top // arcanegolem.materialize.core/PdfPageRect.top|{}top[0]
+        final fun <get-top>(): kotlin/Float // arcanegolem.materialize.core/PdfPageRect.top.<get-top>|<get-top>(){}[0]
+    final val width // arcanegolem.materialize.core/PdfPageRect.width|{}width[0]
+        final fun <get-width>(): kotlin/Float // arcanegolem.materialize.core/PdfPageRect.width.<get-width>|<get-width>(){}[0]
+
+    final fun clampTo(arcanegolem.materialize.core/PdfPageInfo): arcanegolem.materialize.core/PdfPageRect // arcanegolem.materialize.core/PdfPageRect.clampTo|clampTo(arcanegolem.materialize.core.PdfPageInfo){}[0]
+    final fun component1(): kotlin/Float // arcanegolem.materialize.core/PdfPageRect.component1|component1(){}[0]
+    final fun component2(): kotlin/Float // arcanegolem.materialize.core/PdfPageRect.component2|component2(){}[0]
+    final fun component3(): kotlin/Float // arcanegolem.materialize.core/PdfPageRect.component3|component3(){}[0]
+    final fun component4(): kotlin/Float // arcanegolem.materialize.core/PdfPageRect.component4|component4(){}[0]
+    final fun copy(kotlin/Float = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin/Float = ...): arcanegolem.materialize.core/PdfPageRect // arcanegolem.materialize.core/PdfPageRect.copy|copy(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfPageRect.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfPageRect.hashCode|hashCode(){}[0]
+    final fun isValid(): kotlin/Boolean // arcanegolem.materialize.core/PdfPageRect.isValid|isValid(){}[0]
+    final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfPageRect.toString|toString(){}[0]
+
+    final object Companion { // arcanegolem.materialize.core/PdfPageRect.Companion|null[0]
+        final fun fullPage(arcanegolem.materialize.core/PdfPageInfo): arcanegolem.materialize.core/PdfPageRect // arcanegolem.materialize.core/PdfPageRect.Companion.fullPage|fullPage(arcanegolem.materialize.core.PdfPageInfo){}[0]
+    }
+}
+
+final class arcanegolem.materialize.core/PdfPageRenderRequest { // arcanegolem.materialize.core/PdfPageRenderRequest|null[0]
+    constructor <init>(kotlin/Int, kotlin/Int = ...) // arcanegolem.materialize.core/PdfPageRenderRequest.<init>|<init>(kotlin.Int;kotlin.Int){}[0]
+
+    final val pageIndex // arcanegolem.materialize.core/PdfPageRenderRequest.pageIndex|{}pageIndex[0]
+        final fun <get-pageIndex>(): kotlin/Int // arcanegolem.materialize.core/PdfPageRenderRequest.pageIndex.<get-pageIndex>|<get-pageIndex>(){}[0]
+    final val scale // arcanegolem.materialize.core/PdfPageRenderRequest.scale|{}scale[0]
+        final fun <get-scale>(): kotlin/Int // arcanegolem.materialize.core/PdfPageRenderRequest.scale.<get-scale>|<get-scale>(){}[0]
+
+    final fun component1(): kotlin/Int // arcanegolem.materialize.core/PdfPageRenderRequest.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // arcanegolem.materialize.core/PdfPageRenderRequest.component2|component2(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Int = ...): arcanegolem.materialize.core/PdfPageRenderRequest // arcanegolem.materialize.core/PdfPageRenderRequest.copy|copy(kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfPageRenderRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfPageRenderRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfPageRenderRequest.toString|toString(){}[0]
+}
+
+final class arcanegolem.materialize.core/PdfPageTileRequest { // arcanegolem.materialize.core/PdfPageTileRequest|null[0]
+    constructor <init>(kotlin/Int, arcanegolem.materialize.core/PdfPageRect, kotlin/Int, kotlin/Int) // arcanegolem.materialize.core/PdfPageTileRequest.<init>|<init>(kotlin.Int;arcanegolem.materialize.core.PdfPageRect;kotlin.Int;kotlin.Int){}[0]
+
+    final val outputHeightPx // arcanegolem.materialize.core/PdfPageTileRequest.outputHeightPx|{}outputHeightPx[0]
+        final fun <get-outputHeightPx>(): kotlin/Int // arcanegolem.materialize.core/PdfPageTileRequest.outputHeightPx.<get-outputHeightPx>|<get-outputHeightPx>(){}[0]
+    final val outputWidthPx // arcanegolem.materialize.core/PdfPageTileRequest.outputWidthPx|{}outputWidthPx[0]
+        final fun <get-outputWidthPx>(): kotlin/Int // arcanegolem.materialize.core/PdfPageTileRequest.outputWidthPx.<get-outputWidthPx>|<get-outputWidthPx>(){}[0]
+    final val pageIndex // arcanegolem.materialize.core/PdfPageTileRequest.pageIndex|{}pageIndex[0]
+        final fun <get-pageIndex>(): kotlin/Int // arcanegolem.materialize.core/PdfPageTileRequest.pageIndex.<get-pageIndex>|<get-pageIndex>(){}[0]
+    final val sourceRect // arcanegolem.materialize.core/PdfPageTileRequest.sourceRect|{}sourceRect[0]
+        final fun <get-sourceRect>(): arcanegolem.materialize.core/PdfPageRect // arcanegolem.materialize.core/PdfPageTileRequest.sourceRect.<get-sourceRect>|<get-sourceRect>(){}[0]
+
+    final fun component1(): kotlin/Int // arcanegolem.materialize.core/PdfPageTileRequest.component1|component1(){}[0]
+    final fun component2(): arcanegolem.materialize.core/PdfPageRect // arcanegolem.materialize.core/PdfPageTileRequest.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // arcanegolem.materialize.core/PdfPageTileRequest.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // arcanegolem.materialize.core/PdfPageTileRequest.component4|component4(){}[0]
+    final fun copy(kotlin/Int = ..., arcanegolem.materialize.core/PdfPageRect = ..., kotlin/Int = ..., kotlin/Int = ...): arcanegolem.materialize.core/PdfPageTileRequest // arcanegolem.materialize.core/PdfPageTileRequest.copy|copy(kotlin.Int;arcanegolem.materialize.core.PdfPageRect;kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfPageTileRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfPageTileRequest.hashCode|hashCode(){}[0]
+    final fun isValid(): kotlin/Boolean // arcanegolem.materialize.core/PdfPageTileRequest.isValid|isValid(){}[0]
+    final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfPageTileRequest.toString|toString(){}[0]
+}
+
+final class arcanegolem.materialize.core/PdfTileKey { // arcanegolem.materialize.core/PdfTileKey|null[0]
+    constructor <init>(kotlin/String, kotlin/Int, arcanegolem.materialize.core/PdfPageRect, kotlin/Int, kotlin/Int) // arcanegolem.materialize.core/PdfTileKey.<init>|<init>(kotlin.String;kotlin.Int;arcanegolem.materialize.core.PdfPageRect;kotlin.Int;kotlin.Int){}[0]
+
+    final val documentIdentifier // arcanegolem.materialize.core/PdfTileKey.documentIdentifier|{}documentIdentifier[0]
+        final fun <get-documentIdentifier>(): kotlin/String // arcanegolem.materialize.core/PdfTileKey.documentIdentifier.<get-documentIdentifier>|<get-documentIdentifier>(){}[0]
+    final val outputHeightPx // arcanegolem.materialize.core/PdfTileKey.outputHeightPx|{}outputHeightPx[0]
+        final fun <get-outputHeightPx>(): kotlin/Int // arcanegolem.materialize.core/PdfTileKey.outputHeightPx.<get-outputHeightPx>|<get-outputHeightPx>(){}[0]
+    final val outputWidthPx // arcanegolem.materialize.core/PdfTileKey.outputWidthPx|{}outputWidthPx[0]
+        final fun <get-outputWidthPx>(): kotlin/Int // arcanegolem.materialize.core/PdfTileKey.outputWidthPx.<get-outputWidthPx>|<get-outputWidthPx>(){}[0]
+    final val pageIndex // arcanegolem.materialize.core/PdfTileKey.pageIndex|{}pageIndex[0]
+        final fun <get-pageIndex>(): kotlin/Int // arcanegolem.materialize.core/PdfTileKey.pageIndex.<get-pageIndex>|<get-pageIndex>(){}[0]
+    final val sourceRect // arcanegolem.materialize.core/PdfTileKey.sourceRect|{}sourceRect[0]
+        final fun <get-sourceRect>(): arcanegolem.materialize.core/PdfPageRect // arcanegolem.materialize.core/PdfTileKey.sourceRect.<get-sourceRect>|<get-sourceRect>(){}[0]
+
+    final fun component1(): kotlin/String // arcanegolem.materialize.core/PdfTileKey.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // arcanegolem.materialize.core/PdfTileKey.component2|component2(){}[0]
+    final fun component3(): arcanegolem.materialize.core/PdfPageRect // arcanegolem.materialize.core/PdfTileKey.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // arcanegolem.materialize.core/PdfTileKey.component4|component4(){}[0]
+    final fun component5(): kotlin/Int // arcanegolem.materialize.core/PdfTileKey.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Int = ..., arcanegolem.materialize.core/PdfPageRect = ..., kotlin/Int = ..., kotlin/Int = ...): arcanegolem.materialize.core/PdfTileKey // arcanegolem.materialize.core/PdfTileKey.copy|copy(kotlin.String;kotlin.Int;arcanegolem.materialize.core.PdfPageRect;kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // arcanegolem.materialize.core/PdfTileKey.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // arcanegolem.materialize.core/PdfTileKey.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // arcanegolem.materialize.core/PdfTileKey.toString|toString(){}[0]
+}
+
+final class arcanegolem.materialize.core/PdfViewerController { // arcanegolem.materialize.core/PdfViewerController|null[0]
+    constructor <init>() // arcanegolem.materialize.core/PdfViewerController.<init>|<init>(){}[0]
+
+    final fun clampPageIndex(kotlin/Int, kotlin/Int): kotlin/Int // arcanegolem.materialize.core/PdfViewerController.clampPageIndex|clampPageIndex(kotlin.Int;kotlin.Int){}[0]
+    final fun parsePageInput(kotlin/String, kotlin/Int): kotlin/Int? // arcanegolem.materialize.core/PdfViewerController.parsePageInput|parsePageInput(kotlin.String;kotlin.Int){}[0]
+}
+
+final object arcanegolem.materialize.core/MaterializeErrorPolicy { // arcanegolem.materialize.core/MaterializeErrorPolicy|null[0]
+    final fun diagnosticCode(arcanegolem.materialize.core/MaterializeError): kotlin/String // arcanegolem.materialize.core/MaterializeErrorPolicy.diagnosticCode|diagnosticCode(arcanegolem.materialize.core.MaterializeError){}[0]
+    final fun isRetryable(arcanegolem.materialize.core/MaterializeError): kotlin/Boolean // arcanegolem.materialize.core/MaterializeErrorPolicy.isRetryable|isRetryable(arcanegolem.materialize.core.MaterializeError){}[0]
+}
+
+final object arcanegolem.materialize.core/PdfCacheKey { // arcanegolem.materialize.core/PdfCacheKey|null[0]
+    final fun document(kotlin/String): kotlin/String // arcanegolem.materialize.core/PdfCacheKey.document|document(kotlin.String){}[0]
+    final fun page(kotlin/String, kotlin/Int): kotlin/String // arcanegolem.materialize.core/PdfCacheKey.page|page(kotlin.String;kotlin.Int){}[0]
+}
+
+final object arcanegolem.materialize.core/PdfTileGrid { // arcanegolem.materialize.core/PdfTileGrid|null[0]
+    final fun fixedSizeTiles(arcanegolem.materialize.core/PdfPageInfo, kotlin/Int, kotlin/Float): kotlin.collections/List<arcanegolem.materialize.core/PdfPageTileRequest> // arcanegolem.materialize.core/PdfTileGrid.fixedSizeTiles|fixedSizeTiles(arcanegolem.materialize.core.PdfPageInfo;kotlin.Int;kotlin.Float){}[0]
+    final fun fullPageRequest(arcanegolem.materialize.core/PdfPageInfo, kotlin/Int): arcanegolem.materialize.core/PdfPageTileRequest // arcanegolem.materialize.core/PdfTileGrid.fullPageRequest|fullPageRequest(arcanegolem.materialize.core.PdfPageInfo;kotlin.Int){}[0]
+}

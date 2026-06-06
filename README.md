@@ -1,63 +1,83 @@
 # Materialize ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.arcanegolem/materialize)
-![Materialize Header](https://github.com/arcanegolem/Materialize/blob/master/files/materialize_header.png)
-Simple PDF viewer made with and for Jetpack Compose
 
-# Requirements
-[OPTIONAL] Add `INTERNET` permission to your Android Manifest if you intend to retrive PDF documents via URLs
+![Materialize Header](https://github.com/arcanegolem/Materialize/blob/master/files/materialize_header.png)
+
+PDF rendering and viewer primitives for Android, Kotlin Multiplatform mobile, and native iOS.
+
+Start with [Getting Started](docs/getting-started.md). Use [Compose Viewers](docs/compose-viewers.md) for ready-made UI, [Android Headless API](docs/android-headless.md) for programmatic rendering, and [Custom UI Primitives](docs/custom-ui.md) for fully custom readers.
+
+## Modules
+
+- `materialize-core`: headless PDF contracts, render requests, tile math, errors, and cache helpers.
+- `materialize-android`: Android `PdfRenderer` backend and Android source providers.
+- `materialize-compose`: Compose Multiplatform entry point plus Android lazy/pager viewer primitives.
+- `materialize-filekit`: optional FileKit adapters.
+- `ios/MaterializeKit`: native Swift/PDFKit implementation.
+
+## Android Requirements
+
+[OPTIONAL] Add `INTERNET` permission to your Android Manifest if you intend to retrieve PDF documents via URLs.
+
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
 ```
 
-[OPTIONAL] Set `android:usesCleartextTraffic="true"` in your Android Manifest `<application>` tag to enable downloading of PDF documents from unsecure `http://` URLs
+[OPTIONAL] Set `android:usesCleartextTraffic="true"` in your Android Manifest `<application>` tag to enable downloading PDF documents from insecure `http://` URLs.
+
 ```xml
-<application>
-  ...
-  android:usesCleartextTraffic="true"
+<application android:usesCleartextTraffic="true">
   ...
 </application>
 ```
 
-Add materialize to your project dependencies
+## Dependencies
+
+Add only the modules your app needs:
+
 ```gradle
 dependencies {
-  implementation("io.github.arcanegolem:materialize:<version>")
+  implementation("io.github.arcanegolem:materialize-core:<version>")
+  implementation("io.github.arcanegolem:materialize-android:<version>")
+  implementation("io.github.arcanegolem:materialize-compose:<version>")
+  implementation("io.github.arcanegolem:materialize-filekit:<version>")
 }
 ```
 
-# Example usage
-`ColumnPdfViewer` composable function provides a simple scrollable column PDF viewer, fillers and "more" menu can be customized using `PdfViewerColors` and `options` parameters. PDF document can be provided via URL, Uri or Raw resource using corresponding `PdfProvider`. 
+## Example Usage
 
-For example, following code (see more in MainActivity.kt) will result in something like this:
-<img src="https://github.com/arcanegolem/Materialize/blob/master/files/materialize_demo.gif" width="380" />
+Use the common Compose entry point from shared KMP UI:
 
 ```kotlin
-ColumnPdfViewer(
+MaterializePdfViewer(
+  source = PdfDocumentSource.Url(
+    url = "https://example.com/document.pdf",
+    identifier = "remote-document",
+  ),
+  cacheOptions = PdfCacheOptions.Disabled,
   modifier = Modifier.fillMaxSize(),
-  pdfProvider = PdfProvider.ResProvider(
-    resId = R.raw.sample_multipage,
-    bitmapScale = 3,
-    identifier = "sample_multipage"
-  ),
-  colors = PdfViewerColors(
-    fillerPageColor = Color.Black,
-    floatingElementsColor = Color.Blue,
-    iconButtonColors = IconButtonDefaults.iconButtonColors(),
-    textFieldColors = TextFieldDefaults.colors()
-  ),
-  options = listOf(
-    PdfViewerOption(
-      title = "SampleOption",
-      action = {
-        Toast.makeText(context, "Sample text", Toast.LENGTH_SHORT).show()
-      }
-    ),
-    PdfViewerOption(
-      title = "SampleOption2",
-      action = {
-        Toast.makeText(context, "Another sample text", Toast.LENGTH_SHORT).show()
-      }
-    )
-  ),
-  fillerAspectRatio = 1f / sqrt(2f)
 )
 ```
+
+Use the Android lazy viewer when you already own an open headless session:
+
+```kotlin
+PdfLazyColumnViewer(
+  document = document,
+  modifier = Modifier.fillMaxSize(),
+  config = PdfLazyViewerConfig(
+    maxZoom = 6f,
+    pageColorMode = PdfPageColorMode.Night,
+  ),
+)
+```
+
+Use pager primitives for page-by-page readers:
+
+```kotlin
+PdfHorizontalPagerViewer(
+  document = document,
+  modifier = Modifier.fillMaxSize(),
+)
+```
+
+Use `MaterializePdfViewer` for a common ready-made viewer, or open a `PdfDocumentSession` and compose `PdfLazyColumnViewer`, `PdfHorizontalPagerViewer`, or `PdfVerticalPagerViewer` for custom UI.

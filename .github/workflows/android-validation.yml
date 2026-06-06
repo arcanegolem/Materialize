@@ -1,0 +1,117 @@
+name: Android validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_emulator_tests:
+        description: "Run Android instrumentation tests on an emulator"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      run_macrobenchmarks:
+        description: "Run Android Macrobenchmark smoke tests on an emulator"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+concurrency:
+  group: android-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-unit-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Make Gradle executable
+        run: chmod +x ./gradlew
+
+      - name: Run JVM/common checks and assemble Android artifacts
+        run: >
+          ./gradlew
+          :materialize-core:testAndroidHostTest
+          :materialize-filekit:check
+          :materialize-android:check
+          :materialize-compose:compileAndroidMain
+          checkKotlinAbi
+          dokkaGenerateHtml
+          :sample-kmp:testAndroidHostTest
+          :sample-kmp:compileAndroidMain
+          :sample-kmp-android:assembleDebug
+          :sample-kmp-android:assembleDebugAndroidTest
+          :materialize-android:assembleDebugAndroidTest
+          :benchmark:assembleAndroidTest
+          --no-daemon
+          --console=plain
+
+  emulator-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: build-and-unit-test
+    if: github.event_name == 'workflow_dispatch' && inputs.run_emulator_tests == 'true'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Make Gradle executable
+        run: chmod +x ./gradlew
+
+      - name: Run sample and backend instrumentation on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: ./gradlew :sample-kmp-android:connectedDebugAndroidTest :materialize-android:connectedDebugAndroidTest --no-daemon --console=plain
+
+  macrobenchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    needs: build-and-unit-test
+    if: github.event_name == 'workflow_dispatch' && inputs.run_macrobenchmarks == 'true'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Make Gradle executable
+        run: chmod +x ./gradlew
+
+      - name: Run Android Macrobenchmark smoke tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: ./gradlew :benchmark:connectedDebugAndroidTest -Pmaterialize.benchmark.allowEmulatorSmoke=true --no-daemon --console=plain
